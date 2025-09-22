@@ -1,13 +1,13 @@
 public class Mammal extends Animal { //
-    private String furColor; // [cite: 15]
+    private String furColor;
 
-    // Constructor yang memanggil constructor parent [cite: 16]
+    // Constructor yang memanggil constructor parent
     public Mammal(String name, int age, String furColor) {
-        super(name, age); // [cite: 16]
+        super(name, age);
         this.furColor = furColor;
     }
 
-    // Getter dan Setter untuk furColor [cite: 17]
+    // Getter dan Setter untuk furColor
     public String getFurColor() {
         return furColor;
     }
@@ -16,13 +16,13 @@ public class Mammal extends Animal { //
         this.furColor = furColor;
     }
 
-    // Override method makeSound [cite: 19]
+    // Override method makeSound
     @Override
     public String makeSound() {
         return "The mammal makes a sound.";
     }
 
-    // Override method getInfo untuk menyertakan warna bulu [cite: 20]
+    // Override method getInfo untuk menyertakan warna bulu
     @Override
     public String getInfo() {
         return super.getInfo() + ", Fur Color: " + furColor;

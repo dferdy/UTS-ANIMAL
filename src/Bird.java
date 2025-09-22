@@ -16,13 +16,13 @@ public class Bird extends Animal { //
         this.canFly = canFly;
     }
 
-    // Override method makeSound [cite: 27]
+    // Override method makeSound
     @Override
     public String makeSound() {
         return "The bird chirps.";
     }
 
-    // Override method getInfo untuk menyertakan kemampuan terbang [cite: 28]
+    // Override method getInfo untuk menyertakan kemampuan terbang
     @Override
     public String getInfo() {
         return super.getInfo() + ", Can Fly: " + canFly;

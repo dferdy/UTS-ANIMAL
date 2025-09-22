@@ -1,14 +1,14 @@
 public class Animal {
-    private String name; // [cite: 7]
-    private int age; // [cite: 7]
+    private String name;
+    private int age;
 
-    // Constructor untuk inisialisasi nama dan umur [cite: 8]
+    // Constructor untuk inisialisasi nama dan umur
     public Animal(String name, int age) {
         this.name = name;
         this.age = age;
     }
 
-    // Getters dan Setters [cite: 9]
+    // Getters dan Setters
     public String getName() {
         return name;
     }
@@ -25,12 +25,12 @@ public class Animal {
         this.age = age;
     }
 
-    // Method untuk suara [cite: 11]
+    // Method untuk suara
     public String makeSound() {
         return "The animal makes a sound.";
     }
 
-    // Method untuk informasi [cite: 12]
+    // Method untuk informasi
     public String getInfo() {
         return "Name: " + name + ", Age: " + age;
     }

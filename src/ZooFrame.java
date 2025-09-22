@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 public class ZooFrame extends JFrame {
 
-    // Penyimpanan data menggunakan ArrayList [cite: 44]
+    // Penyimpanan data menggunakan ArrayList
     private ArrayList<Animal> zoo = new ArrayList<>();
 
     // Komponen GUI [cite: 33]
@@ -21,7 +21,7 @@ public class ZooFrame extends JFrame {
     private JPanel attributePanel; // Panel untuk menampung input atribut
 
     public ZooFrame() {
-        // Pengaturan Frame Utama [cite: 31]
+        // Pengaturan Frame Utama
         setTitle("Digital Zoo Manager");
         setSize(500, 400);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -32,12 +32,12 @@ public class ZooFrame extends JFrame {
         inputPanel.setLayout(new GridLayout(5, 2, 5, 5));
         inputPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Inisialisasi komponen form [cite: 34]
-        nameField = new JTextField(); // [cite: 35]
-        ageField = new JTextField(); // [cite: 35]
+        // Inisialisasi komponen form
+        nameField = new JTextField();
+        ageField = new JTextField();
         typeComboBox = new JComboBox<>(new String[]{"Generic Mammal", "Generic Bird"}); // [cite: 36]
-        attributeField = new JTextField(); // [cite: 37]
-        canFlyCheckBox = new JCheckBox("Can Fly?"); // [cite: 37]
+        attributeField = new JTextField();
+        canFlyCheckBox = new JCheckBox("Can Fly?");
 
         // Label untuk atribut yang dinamis
         attributeLabel = new JLabel("Fur Color:");
@@ -57,7 +57,7 @@ public class ZooFrame extends JFrame {
         inputPanel.add(attributeLabel);
         inputPanel.add(attributePanel);
 
-        // Tombol Add Animal [cite: 39]
+        // Tombol Add Animal
         addButton = new JButton("Add Animal");
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         buttonPanel.add(addButton);
@@ -70,7 +70,7 @@ public class ZooFrame extends JFrame {
         JScrollPane scrollPane = new JScrollPane(displayArea);
         scrollPane.setBorder(BorderFactory.createTitledBorder("Zoo Log"));
 
-        // Menambahkan panel ke frame utama [cite: 32]
+        // Menambahkan panel ke frame utama
         add(inputPanel, BorderLayout.NORTH);
         add(scrollPane, BorderLayout.CENTER);
 
@@ -117,17 +117,17 @@ public class ZooFrame extends JFrame {
                     }
 
                     if (newAnimal != null) {
-                        // 3. Menambahkan objek ke ArrayList [cite: 51]
+                        // 3. Menambahkan objek ke ArrayList
                         zoo.add(newAnimal);
 
-                        // 4. Memperbarui JTextArea [cite: 52]
+                        // 4. Memperbarui JTextArea
                         String logEntry = String.format(
                                 "Added a new %s! Info: %s.\nSound: %s\n\n",
                                 selectedType.split(" ")[1], // Mengambil "Mammal" atau "Bird"
                                 newAnimal.getInfo(),
                                 newAnimal.makeSound()
                         );
-                        displayArea.append(logEntry); // [cite: 41, 53, 54]
+                        displayArea.append(logEntry);
 
                         // Mengosongkan field setelah ditambah
                         nameField.setText("");
