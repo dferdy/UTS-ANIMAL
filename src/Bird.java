@@ -1,13 +1,13 @@
 public class Bird extends Animal { //
-    private boolean canFly; // [cite: 23]
+    private boolean canFly;
 
-    // Constructor yang memanggil constructor parent [cite: 24]
+    // Constructor yang memanggil constructor parent
     public Bird(String name, int age, boolean canFly) {
-        super(name, age); // [cite: 24]
+        super(name, age);
         this.canFly = canFly;
     }
 
-    // Getter dan Setter untuk canFly [cite: 25]
+    // Getter dan Setter untuk canFly
     public boolean canFly() {
         return canFly;
     }

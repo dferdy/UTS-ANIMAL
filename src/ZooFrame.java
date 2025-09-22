@@ -9,7 +9,7 @@ public class ZooFrame extends JFrame {
     // Penyimpanan data menggunakan ArrayList
     private ArrayList<Animal> zoo = new ArrayList<>();
 
-    // Komponen GUI [cite: 33]
+    // Komponen GUI
     private JTextField nameField;
     private JTextField ageField;
     private JComboBox<String> typeComboBox;
@@ -35,7 +35,7 @@ public class ZooFrame extends JFrame {
         // Inisialisasi komponen form
         nameField = new JTextField();
         ageField = new JTextField();
-        typeComboBox = new JComboBox<>(new String[]{"Generic Mammal", "Generic Bird"}); // [cite: 36]
+        typeComboBox = new JComboBox<>(new String[]{"Generic Mammal", "Generic Bird"});
         attributeField = new JTextField();
         canFlyCheckBox = new JCheckBox("Can Fly?");
 
@@ -61,10 +61,10 @@ public class ZooFrame extends JFrame {
         addButton = new JButton("Add Animal");
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         buttonPanel.add(addButton);
-        inputPanel.add(new JLabel()); // Placeholder
+        inputPanel.add(new JLabel());
         inputPanel.add(buttonPanel);
 
-        // Display Area (Log) [cite: 41]
+        // Display Area (Log)
         displayArea = new JTextArea();
         displayArea.setEditable(false);
         JScrollPane scrollPane = new JScrollPane(displayArea);
@@ -95,19 +95,19 @@ public class ZooFrame extends JFrame {
         attributeLabel.setText("Fur Color:");
         ((CardLayout)attributePanel.getLayout()).show(attributePanel, "Mammal");
 
-        // Aksi ketika tombol "Add Animal" diklik [cite: 48]
+        // Aksi ketika tombol "Add Animal"
         addButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 try {
-                    // 1. Membaca input dari semua field [cite: 49]
+                    // Membaca input dari semua field
                     String name = nameField.getText();
                     int age = Integer.parseInt(ageField.getText());
                     String selectedType = (String) typeComboBox.getSelectedItem();
 
                     Animal newAnimal = null;
 
-                    // 2. Membuat objek yang benar berdasarkan tipe [cite: 50]
+                    // Membuat objek yang benar berdasarkan tipe
                     if ("Generic Mammal".equals(selectedType)) {
                         String furColor = attributeField.getText();
                         newAnimal = new Mammal(name, age, furColor);
@@ -117,10 +117,10 @@ public class ZooFrame extends JFrame {
                     }
 
                     if (newAnimal != null) {
-                        // 3. Menambahkan objek ke ArrayList
+                        // Menambahkan objek ke ArrayList
                         zoo.add(newAnimal);
 
-                        // 4. Memperbarui JTextArea
+                        // Memperbarui JTextArea
                         String logEntry = String.format(
                                 "Added a new %s! Info: %s.\nSound: %s\n\n",
                                 selectedType.split(" ")[1], // Mengambil "Mammal" atau "Bird"
